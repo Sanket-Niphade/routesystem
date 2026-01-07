@@ -1,0 +1,252 @@
+.login-container {
+  width: 97%;
+  padding: 1rem;
+  display: flex;
+  justify-content: center;
+  background: #fff;
+  font-family: 'Roboto', sans-serif;
+
+  .main-content {
+    width: 100%;
+    max-width: 1200px;
+  }
+
+  .login-content {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+
+    .card {
+      background: #fff;
+      padding: 1rem;
+      border-radius: 16px;
+      width: 45%;
+      max-height: auto;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      overflow-y: auto;
+      font-weight: 500;
+      font-size: 1rem;
+
+      h2 {
+        text-align: center;
+        margin: 1rem 0;
+        font-size: 1.5rem;
+      }
+
+      input {
+        width: 94%;
+        padding: 10px;
+        margin: 0.5rem 0;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: 1rem;
+      }
+
+
+      select {
+        width: 99%;
+        padding: 10px;
+        margin: 0.5rem 0;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: 1rem;
+        background-color: #fff;
+        font-family: 'Roboto', sans-serif;
+        appearance: none;
+        background-repeat: no-repeat;
+        background-position: right 10px center;
+        background-size: 12px;
+      }
+
+      select:focus {
+        outline: none;
+        border-color: #3a64ff;
+      }
+
+      .scan-button,
+      .login-button {
+        width: 100%;
+        padding: 12px;
+        background-color: #3a64ff;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        font-size: 1rem;
+        cursor: pointer;
+        font-weight: bold;
+      }
+
+      .error {
+        color: red;
+        font-size: 0.9rem;
+        text-align: center;
+      }
+    }
+
+    .icon-wrapper {
+      display: flex;
+      justify-content: center;
+
+      .material-icons {
+        font-size: 3rem;
+        color: #3a64ff;
+      }
+    }
+  }
+
+  .table-card {
+    width: 96%;
+    padding: 1rem;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    font-size: 0.9rem;
+
+    h2 {
+      text-align: center;
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      max-height: 300px;
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+
+        thead {
+          position: sticky;
+          top: 0;
+          background: #f0f0f0;
+
+          th {
+            padding: 0.75rem;
+            text-align: center;
+            font-weight: 600;
+            font-size: 1rem;
+          }
+        }
+
+        tbody {
+          td {
+            padding: 0.75rem;
+            border-bottom: 1px solid #eee;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+            overflow: hidden;
+            text-align: center;
+          }
+
+          .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+
+
+            button {
+              padding: 0.5rem 1rem;
+              border: none;
+              border-radius: 5px;
+              background-color: #3a64ff;
+              color: #fff;
+              font-size: 0.85rem;
+
+              &:last-child {
+                background-color: #ff3a3a;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+
+  .back-button-filled {
+    padding: 12px;
+    background-color: #3a64ff;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 12px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+    margin-top: 1rem;
+
+    &:hover {
+      background-color: #2a4edc;
+    }
+  }
+
+
+  @media (max-width: 768px) {
+    .login-content {
+      flex-direction: column;
+
+      .card {
+        width: 100%;
+      }
+    }
+
+    .table-card {
+      padding: 0.5rem;
+      font-size: 0.8rem;
+
+      .table-wrapper {
+        max-height: 250px;
+      }
+
+      table {
+        thead th {
+          font-size: 0.9rem;
+        }
+
+        tbody td {
+          font-size: 0.9rem;
+        }
+      }
+    }
+  }
+
+
+
+
+  @media (max-width: 480px) {
+    .login-container {
+      padding: 0.5rem;
+    }
+
+    .login-content {
+      .card {
+        padding: 0.75rem;
+      }
+
+      input,
+      .scan-button,
+      .login-button {
+        font-size: 0.9rem;
+      }
+    }
+
+    .table-card {
+      h2 {
+        font-size: 1rem;
+      }
+
+      .action-buttons {
+        flex-direction: column;
+
+        button {
+          width: 100%;
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+<div class="shift-toast" *ngIf="message$ | async as message">
+  <p>{{ message }}</p>
+</div>
+
+
+
+<!-- <div class="shift-toast" *ngIf="toastMessage$ | async as toastMessage">
+  <p>{{ toastMessage }}</p>
+
+
+
+
+<div class="shift-modal" *ngIf="modalMessage$ | async as modalMessage">
+  <div class="modal-content">
+    <p>{{ modalMessage }}</p>
+    <button (click)="closeModal()">OK</button>
+  </div>
+</div> -->

@@ -1,0 +1,104 @@
+<div class="master-data-container">
+  <div class="header-row">
+    <h1 class="section-title">Master Data</h1>
+    <div class="logo-container">
+      <img class="desktop-logo" src="/RoutCardUAT/Web/assets/logo/logo.png" alt="Logo" />
+    </div>
+  </div>
+
+  <div class="controls-row">
+    <label for="reportType">Select Master:</label>
+    <select [(ngModel)]="selectedReportType" id="reportType">
+      <option value="" disabled>Select</option>
+      <option *ngFor="let type of reportTypes" [value]="type.key">
+        {{ type.label }}
+      </option>
+    </select>
+    <button (click)="fetchMasterData()" [disabled]="!selectedReportType">
+      Fetch
+    </button>
+    <button class="add-btn" (click)="addNewRecord()" [disabled]="!selectedReportType">
+      + Add New Record
+    </button>
+  </div>
+
+  <div class="table-card" *ngIf="masterData.length > 0">
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <!-- <th *ngFor="let col of tableColumns">{{ col }}</th> -->
+             <th *ngFor="let col of tableColumns">{{ getHeaderLabel(col) }}</th>
+
+            <th class="sticky-action">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let record of masterData; let i = index">
+            <td *ngFor="let col of tableColumns">
+              <ng-container *ngIf="editingRowIndex === i; else readMode">
+                <ng-container [ngSwitch]="col">
+                  <input *ngSwitchCase="'isActive'" type="checkbox" [(ngModel)]="record[col]"
+                    [disabled]="!isFieldEditable(col)" />
+                  <input *ngSwitchDefault [(ngModel)]="record[col]" type="text" [disabled]="!isFieldEditable(col)" />
+                </ng-container>
+              </ng-container>
+              <ng-template #readMode>
+                <ng-container [ngSwitch]="col">
+                  <input *ngSwitchCase="'isActive'" type="checkbox" [checked]="record[col]" disabled />
+                  <span *ngSwitchDefault>{{ record[col] }}</span>
+                </ng-container>
+              </ng-template>
+            </td>
+
+            <td class="action-buttons sticky-action">
+              <ng-container *ngIf="editingRowIndex === i; else defaultActions">
+                <button (click)="saveEdit(i)">Save</button>
+                <button (click)="cancelEdit()">Cancel</button>
+              </ng-container>
+              <ng-template #defaultActions>
+                <button (click)="editRecord(i)">Update</button>
+              </ng-template>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div *ngIf="selectedReportType && masterData.length === 0" class="no-data-msg">
+    No records found for this master.
+  </div>
+
+  <div class="modal-overlay" *ngIf="isAddDialogOpen">
+    <div class="modal-content">
+      <h3>Add New - {{ getSelectedReportLabel() }}</h3>
+      <form (ngSubmit)="saveNewRecord()">
+
+
+        <div class="form-group" *ngFor="let field of formFieldDefinitions[selectedReportType]">
+          <label>{{ field.label }}</label>
+
+          <ng-container [ngSwitch]="field.type">
+            <select class="mst-select" *ngSwitchCase="'select'" [(ngModel)]="addFormFields[field.key]"
+              (ngModelChange)="onDepartmentChange()" [name]="field.key" required>
+              <option value="" disabled selected>
+                Select {{ field.label }}
+              </option>
+              <option *ngFor="let dept of departmentList" [ngValue]="dept">
+                {{ dept.departmentName }}
+              </option>
+            </select>
+
+            <input *ngSwitchDefault [(ngModel)]="addFormFields[field.key]" [name]="field.key"
+              [type]="field.type || 'text'" required />
+          </ng-container>
+        </div>
+
+        <div class="modal-actions">
+          <button type="submit">Save</button>
+          <button type="button" (click)="cancelAdd()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

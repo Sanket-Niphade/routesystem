@@ -1,0 +1,44 @@
+<div class="breakdown-report-container">
+  <div class="card">
+
+    <div class="header-row">
+      <h1 class="section-title"> Weekly Reports</h1>
+      <div class="logo-container">
+        <img class="desktop-logo" src="/RoutCardUAT/Web/assets/logo/logo.png" alt="Logo" />
+      </div>
+    </div>
+
+
+    <div class="controls">
+      <div class="date-filter">
+        <label for="fromDate">From Date:</label>
+        <input id="fromDate" type="date" [(ngModel)]="fromDate" required />
+      </div>
+
+      <div class="date-filter">
+        <label for="toDate">To Date:</label>
+        <input id="toDate" type="date" [(ngModel)]="toDate" required />
+      </div>
+
+      <select [(ngModel)]="filterStatus">
+        <option value="all">Departments</option>
+        <option *ngFor="let dept of departments" [value]="dept">
+          {{ dept }}
+        </option>
+      </select>
+    </div>
+
+
+    <div class="button-row">
+      <button class="download-btn" (click)="downloadException()">Get Exception</button>
+      <button class="download-btn" (click)="downloadWithoutException()">Get Without Exception</button>
+      <button class="download-btn" (click)="downloadIdleReason()">Get Idle Reason</button>
+      <button class="download-btn" (click)="downloadAssociate()">Get Associate</button>
+    </div>
+
+
+
+
+
+  </div>
+</div>

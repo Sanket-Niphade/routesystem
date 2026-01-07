@@ -1,0 +1,88 @@
+<div class="login-container">
+   
+  <div class="header-row">
+      <h1 class="section-title"></h1>
+      <div class="logo-container">
+        <img class="desktop-logo" src="/RoutCardUAT/Web/assets/logo/logo.png" alt="Logo" />
+      </div>
+    </div>
+
+  <div class="loader-overlay" *ngIf="isSaving">
+    <div class="spinner"></div>
+  </div>
+  <div class="login-content">
+    <div class="card">
+      <h2>Quick Access</h2>
+      <button class="scan-button">Scan Production Order</button>
+    </div>
+
+    <div class="card">
+      <h2>Production Order</h2>
+      <form>
+        <input id="workOrderNumber" type="text" [(ngModel)]="workOrderNumber" [ngModelOptions]="{ standalone: true }"
+          placeholder="Enter Production order number" />
+        <button class="login-button" (click)="getWorkOrderDetails()" type="button">
+          Get Details
+        </button>
+        <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+      </form>
+    </div>
+  </div>
+
+  <div class="table-card" *ngIf="showTable">
+    <h2>Work Order Details</h2>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>WORK_ORDER_NUMBER</th>
+            <th>WORK_CENTER_NO</th>
+            <th>WORK_CENTER_TEXT</th>
+            <th>OPERATION_NUMBER</th>
+            <th>TARGET_QUANTITY</th>
+            <th>CONFIRMED_QUANTITY</th>
+            <th>SETUP_TIME</th>
+            <th>MACHINING_TIME</th>
+            <th class="sticky-action">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of workOrders" [class.editing-row]="item.editing">
+            <td>{{ item.workOrderNumber }}</td>
+            <td>
+              <input *ngIf="item.editing" [(ngModel)]="item.newWorkCenter" [ngModelOptions]="{ standalone: true }" />
+              <span *ngIf="!item.editing">{{ item.workCenterNo }}</span>
+            </td>
+            <td>
+              <input *ngIf="item.isEditing" [(ngModel)]="item.workCenterText" [ngModelOptions]="{ standalone: true }" />
+              <span *ngIf="!item.isEditing">{{ item.workCenterText }}</span>
+            </td>
+            <td>{{ item.operationNumber }}</td>
+            <td>{{ item.targetQuantity }}</td>
+            <td>
+              <input *ngIf="item.isEditing" [(ngModel)]="item.confirmedQuantity"
+                [ngModelOptions]="{ standalone: true }" />
+              <span *ngIf="!item.isEditing">{{ item.confirmedQuantity }}</span>
+            </td>
+            <td>{{ item.setupTime }}</td>
+            <td>{{ item.machiningTime }}</td>
+            <td class="action-buttons sticky-action">
+
+              <button *ngIf="!item.editing" (click)="editRow(item)">
+                Change Work Center
+              </button>
+
+              <div *ngIf="item.editing" class="edit-buttons">
+                <button (click)="saveRow(item)">Save</button>
+                <button class="cancel-button" (click)="cancelEdit(item)">
+                  Cancel
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <!-- </div> -->
+</div>

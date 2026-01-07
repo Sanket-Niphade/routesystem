@@ -1,0 +1,235 @@
+<h2 mat-dialog-title>Edit Report Data</h2>
+
+<form [formGroup]="form" class="edit-report-form">
+  <!-- Timing Info -->
+  <section formGroupName="timingInfo">
+    <h3>Timing Information</h3>
+    <div class="grid-2col">
+      <!-- Use mat-datepicker for date inputs -->
+      <mat-form-field appearance="fill">
+        <mat-label>Setup Start Date</mat-label>
+        <input matInput [matDatepicker]="ssd" formControlName="setupOperatorStartDate" />
+        <mat-datepicker-toggle matSuffix [for]="ssd"></mat-datepicker-toggle>
+        <mat-datepicker #ssd></mat-datepicker>
+      </mat-form-field>
+
+      <mat-form-field appearance="fill">
+        <mat-label>Setup Start Time</mat-label>
+        <input matInput type="time" formControlName="setupOperatorStartTime" />
+      </mat-form-field>
+
+      <mat-form-field appearance="fill">
+        <mat-label>Setup End Date</mat-label>
+        <input matInput [matDatepicker]="sed" formControlName="setupOperatorEndDate" />
+        <mat-datepicker-toggle matSuffix [for]="sed"></mat-datepicker-toggle>
+        <mat-datepicker #sed></mat-datepicker>
+      </mat-form-field>
+
+      <mat-form-field appearance="fill">
+        <mat-label>Setup End Time</mat-label>
+        <input matInput type="time" formControlName="setupOperatorEndTime" />
+      </mat-form-field>
+
+      <mat-form-field appearance="fill">
+        <mat-label>Standard Setup Time (min)</mat-label>
+        <input matInput type="number" min="0" (keydown)="blockNegative($event)" formControlName="standardSetupTime" readonly/>
+      </mat-form-field>
+
+      <mat-form-field appearance="fill">
+        <mat-label>Total Setup Time (min)</mat-label>
+        <input matInput type="number" min="0" (keydown)="blockNegative($event)" formControlName="setupTotalOperatorTime"
+          readonly />
+      </mat-form-field>
+
+      <mat-form-field appearance="fill">
+        <mat-label>Machining Start Date</mat-label>
+        <input matInput [matDatepicker]="msd" formControlName="machiningOperatorStartDate" />
+        <mat-datepicker-toggle matSuffix [for]="msd"></mat-datepicker-toggle>
+        <mat-datepicker #msd></mat-datepicker>
+      </mat-form-field>
+
+      <mat-form-field appearance="fill">
+        <mat-label>Machining Start Time</mat-label>
+        <input matInput type="time" formControlName="machiningOperatorStartTime" />
+      </mat-form-field>
+
+      <mat-form-field appearance="fill">
+        <mat-label>Machining End Date</mat-label>
+        <input matInput [matDatepicker]="med" formControlName="machiningOperatorEndDate" />
+        <mat-datepicker-toggle matSuffix [for]="med"></mat-datepicker-toggle>
+        <mat-datepicker #med></mat-datepicker>
+      </mat-form-field>
+
+      <mat-form-field appearance="fill">
+        <mat-label>Machining End Time</mat-label>
+        <input matInput type="time" formControlName="machiningOperatorEndTime" />
+      </mat-form-field>
+
+      <mat-form-field appearance="fill">
+        <mat-label>Standard Machining Time (min)</mat-label>
+        <input matInput type="number" min="0" (keydown)="blockNegative($event)"
+          formControlName="standardMachiningTime" readonly/>
+      </mat-form-field>
+
+      <mat-form-field appearance="fill">
+        <mat-label>Total Machining Time (min)</mat-label>
+        <input matInput type="number" min="0" (keydown)="blockNegative($event)"
+          formControlName="machiningTotalOperatorTime" readonly />
+      </mat-form-field>
+    </div>
+  </section>
+
+  <!-- Idle and Exception Sections remain unchanged except styling -->
+  <!-- Setup Idle Records -->
+  <section formGroupName="navLossData">
+    <h3>Setup Idle Records</h3>
+    <div formArrayName="setupIdleRecords">
+      <div *ngFor="let idle of setupIdleRecords.controls; let i = index" [formGroupName]="i" class="record-row">
+        <!-- <mat-form-field appearance="outline">
+          <mat-label>Setup ID</mat-label>
+          <input matInput formControlName="setUpID" (focus)="onOperatorFocus($event)" [readonly]="true" />
+        </mat-form-field> -->
+        <mat-form-field appearance="outline">
+          <mat-label>Operator ID</mat-label>
+          <input matInput formControlName="operatorId" (focus)="onOperatorFocus($event)" [readonly]="true" />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Order</mat-label>
+          <input matInput formControlName="order" (focus)="onOperatorFocus($event)" [readonly]="true" />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Idle Code</mat-label>
+          <mat-select formControlName="mstIdleCode">
+            <mat-option *ngFor="let reason of idleReasons" [value]="reason.idleCode">
+              {{ reason.fullIdleDescription }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Idle Time (min)</mat-label>
+          <input matInput type="number" min="0" (keydown)="blockNegative($event)" formControlName="setupIdleTime" />
+        </mat-form-field>
+      </div>
+    </div>
+
+    <h3>Machining Idle Records</h3>
+    <div formArrayName="machiningIdleRecords">
+      <div *ngFor="let idle of machiningIdleRecords.controls; let i = index" [formGroupName]="i" class="record-row">
+        <!-- <mat-form-field appearance="outline">
+          <mat-label>Machining ID</mat-label>
+          <input matInput formControlName="machiningID" (focus)="onOperatorFocus($event)" [readonly]="true" />
+        </mat-form-field> -->
+        <mat-form-field appearance="outline">
+          <mat-label>Operator ID</mat-label>
+          <input matInput formControlName="operatorId" (focus)="onOperatorFocus($event)" [readonly]="true" />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Order</mat-label>
+          <input matInput formControlName="order" />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Idle Code</mat-label>
+          <mat-select formControlName="mstIdleCode">
+            <mat-option *ngFor="let reason of idleReasons" [value]="reason.idleCode">
+              {{ reason.fullIdleDescription }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Idle Time (min)</mat-label>
+          <input matInput type="number" min="0" (keydown)="blockNegative($event)" formControlName="machiningIdleTime" />
+        </mat-form-field>
+      </div>
+    </div>
+  </section>
+
+  <!-- Exceptions -->
+  <section formGroupName="exceptionReportData">
+    <h3>Setup Exceptions</h3>
+    <div formArrayName="setupExceptions">
+      <div *ngFor="let ex of setupExceptions.controls; let i = index" [formGroupName]="i" class="record-row">
+        <mat-form-field appearance="outline">
+          <mat-label>Operator ID</mat-label>
+          <input matInput formControlName="operatorId" (focus)="onOperatorFocus($event)" [readonly]="true" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Exception Reason</mat-label>
+          <mat-select formControlName="exceptionsReasonCode">
+            <mat-option *ngFor="let reason of exceptionReason" [value]="reason.reason_Code">
+              {{ reason.fullReasonDescription }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Standard Reason Code</mat-label>
+          <mat-select formControlName="stdExceptionsReasonCode">
+            <mat-option *ngFor="let reason of stdException" [value]="reason.reason_Code">
+              {{ reason.comments_Std || "No Comment Provided" }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Time (min)</mat-label>
+          <input matInput type="number" min="0" (keydown)="blockNegative($event)" formControlName="exceptionsTime" />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Remark</mat-label>
+          <input matInput formControlName="stdExceptionsRemark" />
+        </mat-form-field>
+      </div>
+    </div>
+
+    <h3>Machining Exceptions</h3>
+    <div formArrayName="machiningExceptions">
+      <div *ngFor="let ex of machiningExceptions.controls; let i = index" [formGroupName]="i" class="record-row">
+        <mat-form-field appearance="outline">
+          <mat-label>Operator ID</mat-label>
+          <input matInput formControlName="operatorId" (focus)="onOperatorFocus($event)" [readonly]="true" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Exception Reason</mat-label>
+          <mat-select formControlName="exceptionsReasonCode">
+            <mat-option *ngFor="let reason of exceptionReason" [value]="reason.reason_Code">
+              {{ reason.fullReasonDescription }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Standard Reason Code</mat-label>
+          <mat-select formControlName="stdExceptionsReasonCode">
+            <mat-option *ngFor="let reason of stdException" [value]="reason.reason_Code">
+              {{ reason.comments_Std || "No Comment Provided" }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Time (min)</mat-label>
+          <input matInput type="number" min="0" (keydown)="blockNegative($event)" formControlName="exceptionsTime" />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Remark</mat-label>
+          <input matInput formControlName="stdExceptionsRemark" />
+        </mat-form-field>
+      </div>
+    </div>
+  </section>
+  <div class="button-row">
+  <button mat-flat-button color="primary" (click)="onSave()">Save</button>
+    <button mat-flat-button color="warn" (click)="onCancel()">Cancel</button>
+  </div>
+</form>
+
+
+
+
+
+
+

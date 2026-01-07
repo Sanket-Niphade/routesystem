@@ -1,0 +1,43 @@
+<div class="container"> 
+  <div class="logo-container"></div>
+
+  <div class="header">
+    <h1>Route Card App</h1>
+    <p>Login to continue</p>
+  </div>
+
+  <div class="card-wrapper">
+
+    <div class="card">
+      <div class="custom-qr-icon"></div>
+      <h3>Quick Access</h3>
+      <button class="scan-btn">
+        <span class="material-icons">qr_code_scanner</span>
+        Scan Work Order Badge
+      </button>
+    </div>
+
+    <div class="card">
+      <div class="custom-user-icon"></div>
+      <form>
+        <label for="workOrderNumber">Production Order Number</label>
+        <input 
+          id="workOrderNumber" 
+          type="text" 
+          [(ngModel)]="workOrderNumber" 
+          [ngModelOptions]="{ standalone: true }"
+          placeholder="Enter Production order number" 
+           (keypress)="validateOperatorId($event)"
+           autocomplete="off"
+        />
+
+        <button class="login-button" (click)="onNext()" type="button">Next</button>
+
+        <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+      </form>
+
+      <a class="back-link" (click)="goBack()" >← Back to Workcenter Page</a>
+    </div>
+
+  </div>
+</div>

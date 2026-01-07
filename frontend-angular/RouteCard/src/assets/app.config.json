@@ -1,0 +1,9 @@
+{
+  "apiBaseUrl1": "https://uatintranet.kirloskarpumps.com/RoutCardUAT/API/api",
+  "apiBaseUrl": "https://localhost:7238/api",
+  "rbacBaseUrl" : "https://uatintranet.kirloskarpumps.com/RoutCardUAT/API/api",
+  "sap": "https://gwdev.kbl.co.in:8001",
+  "buildVersion": "v1.0.0",
+  "assetsPath": "/assets/icons",
+  "logoPath": "/assets/logo/logo.png"
+}

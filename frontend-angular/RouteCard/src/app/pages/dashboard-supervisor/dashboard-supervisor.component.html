@@ -1,0 +1,95 @@
+<div class="dashboard-container">
+  <aside class="sidebar">
+    <div class="user-info">
+      <p class="info">
+        <strong>Shift:</strong>
+        <span class="green">{{ shift }}</span>
+      </p>
+      <p class="info">
+        <strong>Operator ID: </strong>
+        <span class="green"> {{ operatorId }}</span>
+      </p>
+      <p class="info">
+        <strong>Operator Name:</strong>
+        <span class="green"> {{ operatorName }}</span>
+      </p>
+      <p class="info">
+        <strong>Department:</strong>
+        <span class="green">{{ departmentName }}</span>
+      </p>
+    </div>
+
+    <nav class="menu">
+
+      <a (click)="startSupervisor()" [class.active]="isSupervisorMode">
+        <span class="icon">📈</span> Upload To SAP
+      </a>
+      <a (click)="startWorkOrderDetails()" [class.active]="isWorkOrderDetailsMode">
+        <span class="icon">📋</span> Change Workcenter
+      </a>
+
+      <a (click)="startBreakdownReport()" [class.active]="isBreakdownReport">
+        <span class="icon">📈</span> Breakdown Report
+      </a>
+
+      <a (click)="startWeeklyReport()" [class.active]="isWeeklyReport">
+        <span class="icon">📈</span> Weekly Reports
+      </a>
+
+        <a (click)="startMasterData()" [class.active]="isMasterData">
+        <span class="icon">📈</span> Master Data
+      </a>
+
+<!--       
+      <a (click)="startEnterData()" [class.active]="isEnterData">
+        <span class="icon">📈</span> Enter Manual Data
+      </a> -->
+
+
+      <a (click)="gotoOperator()">
+        <span class="icon">👷</span> Switch to Operator
+      </a>
+
+      <a (click)="openLogoutDialog()"><span class="icon">↩️</span>Logout</a>
+    </nav>
+
+    
+  </aside>
+
+  <div class="modal-backdrop" *ngIf="showLogoutDialog">
+      <div class="modal-box">
+        <h2>Confirm Logout</h2>
+        <p>Are you sure you want to logout?</p>
+        <div class="modal-actions">
+          <button class="btn cancel" (click)="cancelLogout()">Cancel</button>
+          <button class="btn logout" (click)="confirmLogout()">Yes</button>
+        </div>
+      </div>
+    </div>
+
+  <main class="main-content">
+    <ng-container *ngIf="isWorkOrderDetailsMode">
+      <app-workorder-details (close)="endWorkOrderDetails()"></app-workorder-details>
+    </ng-container>
+
+    <ng-container *ngIf="isSupervisorMode">
+      <app-supervisor-main (close)="endSupervisor()"></app-supervisor-main>
+    </ng-container>
+
+    <ng-container *ngIf="isBreakdownReport">
+      <app-breakdown-report (close)="endBreakdownReport()"></app-breakdown-report>
+    </ng-container>
+
+    <ng-container *ngIf="isWeeklyReport">
+      <app-weeklyreport (close)="endWeeklyReport()"></app-weeklyreport>
+    </ng-container>
+
+    <ng-container *ngIf="isMasterData">
+      <app-master-data (close)="endMasterData()"></app-master-data>
+    </ng-container>
+
+     <ng-container *ngIf="isEnterData">
+      <app-enter-data (close)="endEnterData()"></app-enter-data>
+    </ng-container>
+  </main>
+</div>

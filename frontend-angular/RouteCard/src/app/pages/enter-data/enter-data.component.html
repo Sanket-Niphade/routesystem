@@ -1,0 +1,456 @@
+<div class="login-container">
+  <div class="dashboard-container flex">
+    <div class="header-row">
+      <h1 class="section-title">Enter Manual Data</h1>
+      <div class="logo-container">
+        <img class="desktop-logo" src="/RoutCardUAT/Web/assets/logo/logo.png" alt="Logo" />
+      </div>
+    </div>
+    <form class="supervisor-form">
+      <div class="form-grid">
+ 
+  <div class="form-group">
+      <label for="productionOrderNo">Production Order No.</label>
+      <input
+        type="text"
+        id="productionOrderNo"
+        name="productionOrder"
+        [(ngModel)]="productionOrder"
+        placeholder="Enter Production Order No."
+        (keypress)="allowOnlyNumbers($event)"
+        (input)="validateProductionOrder()"
+        #productionOrderRef="ngModel"
+      />
+
+      <!-- ⚠ Error Message -->
+      <div class="error" *ngIf="productionOrderError">
+        {{ productionOrderError }}
+      </div>
+    </div>
+
+
+       
+        <div class="form-group">
+          <label for="department">Department</label>
+
+          <select [(ngModel)]="selectedDepartment" (change)="onDepartmentChange()"
+            [ngModelOptions]="{ standalone: true }">
+            <option value="" disabled selected>Select department</option>
+            <option *ngFor="let dept of departments" [value]="dept">
+              {{ dept }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="workCenterNo">Work Center No.</label>
+
+          <div class="custom-select-wrapper">
+            <input type="text" id="workCenter" [formControl]="workCenterControl" [matAutocomplete]="auto"
+              placeholder="Select work center" matInput autocomplete="off" />
+            <mat-autocomplete #auto="matAutocomplete">
+              <mat-option *ngFor="let wc of filteredWorkCenters | async" [value]="wc.fullWorkCenter">
+                {{ wc.fullWorkCenter }}
+              </mat-option>
+            </mat-autocomplete>
+          </div>
+        </div>
+
+
+        <div class="form-group full-width row-align">
+          <button mat-raised-button (click)="getDetails()" [disabled]="isGettingDetails" class="get-details-btn">
+            <div class="btn-content">
+              <mat-spinner *ngIf="isGettingDetails" diameter="18" strokeWidth="3" class="white-spinner"></mat-spinner>
+              <span>{{ isGettingDetails ? "Loading..." : "Get Details" }}</span>
+            </div>
+          </button>
+        </div>
+
+      </div>
+    </form>
+
+    <div class="table-card" *ngIf="operatorSummaries?.length">
+      <h2>Operator Summary</h2>
+      <div class="table-scroll-wrapper">
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Action</th>
+                <th>Operator Id</th>
+                <th>Production No</th>
+                <th>Work Center</th>
+                <th>Material</th>
+                <th>Material Desc.</th>
+                <th>Operation No.</th>
+                <th>Operation Desc.</th>
+                <th>Total Qty.</th>
+                <th>Pending Qty.</th>
+                <th>Completed Qty.</th>
+                <th>Enter Completed Qty</th>
+                <th>Standard Setup Time</th>
+                <th>Actual Setup Time (min)</th>
+                <!-- <th>Setup Start Date</th> -->
+                <!-- <th>Setup Start Time</th> -->
+                <!-- <th>Setup End Date</th> -->
+                <!-- <th>Setup End Time</th> -->
+                <th>Setup-Operator Start Time</th>
+                <th>Setup-Operator End Time</th>
+                <th>Standard Machining Time</th>
+                <th>Actual Machining Time (min)</th>
+                <!-- <th>Machining Start Date</th> -->
+                <!-- <th>Machining Start Time</th> -->
+                <!-- <th>Machining End Date</th> -->
+                <!-- <th>Machining End Time</th> -->
+                <th>Machining-Operator Start Time</th>
+                <th>Machining-Operator End Time</th>
+                <th>Actual Operator Time (min)</th>
+                <th>Idle Setup Time (min)</th>
+                <th>Idle Machining Time (min)</th>
+                <th>Idle Operation Time (min)</th>
+                <th *ngIf="!showUploadedRecords">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+                
+  <!-- <tr
+    *ngFor="
+      let item of operatorSummaries
+        | slice : (currentPage - 1) * pageSize : currentPage * pageSize
+    "
+    [class.selected-row]="item.selected"
+  > -->
+
+
+
+  <tr
+  *ngFor="let item of operatorSummaries | slice : (currentPage - 1) * pageSize : currentPage * pageSize"
+  [ngClass]="{ 
+    'selected-row': item.selected,
+    'highlight-row': item.isEditing
+  }"
+>
+
+    <!-- <td *ngIf="!showUploadedRecords">
+      <input type="checkbox" [(ngModel)]="item.selected" />
+    </td> -->
+
+    <!-- ✅ NEW Action Column -->
+<td>
+
+  <!-- ✅ Add Button (Show only when not editing) -->
+  <button
+    *ngIf="!item.isEditing"
+    class="action-btn"
+    color="accent"
+    (click)="addManualHandover(item)"
+   >
+    Add
+  </button>
+
+  <!-- Show 'Edit' when not editing -->
+  <button
+    *ngIf="!item.isEditing"
+    class="action-btn"
+    color="primary"
+    (click)="editRow(item)">
+    Edit
+  </button>
+
+  <!-- Show 'Update' & 'Cancel' when editing -->
+  <div *ngIf="item.isEditing" class="action-btn-group">
+    <button class="action-btn" color="primary" (click)="updateRow(item)">
+      Update
+    </button>
+    <button class="action-btnwarn" color="warn" (click)="cancelEdit(item)">
+      Cancel
+    </button>
+  </div>
+
+</td>
+
+    <td>
+  <input
+    *ngIf="item.isEditing"
+    type="text"
+    [(ngModel)]="item.operatorId"
+    placeholder="Enter Operator ID"
+    (keypress)="allowOnlyNumbers($event)"
+    (input)="validateOperatorId(item)"
+  />
+  <span *ngIf="!item.isEditing">{{  item.operatorId  }}</span>
+
+  <!-- ⚠ Error message -->
+  <div class="error" *ngIf="item.operatorIdError">
+    {{ item.operatorIdError }}
+  </div>
+</td>
+    <td>{{ item.productionOrderNo }}</td>
+    <td>{{ item.workCenterNo }}</td>
+    <td>{{ item.material }}</td>
+    <td>{{ item.materialText }}</td>
+    <td>{{ item.operationNo }}</td>
+    <td>{{ item.operationDescription }}</td>
+    <td>{{ item.totalQty }}</td>
+    <td>{{ item.pending_qty }}</td>
+  
+
+<td>{{item.completedQty}}</td>
+
+ <td>
+  <input
+    *ngIf="item.isEditing"
+    type="text"
+    [(ngModel)]="item.editedCompletedQty"
+    placeholder="Completed Qty"
+    (keypress)="allowOnlyNumbers($event)"
+    (input)="validateeditCompletedQty(item)"
+      (blur)="onCompletedQtyBlur(item)"
+  />
+  <span *ngIf="!item.isEditing"></span>
+
+  <!-- <div class="error" *ngIf="item.completedQtyError">
+    {{ item.completedQtyError }}
+  </div> -->
+</td>
+    <td>{{ item.standardSetupTime }}</td>
+    <!-- <td>{{ item.actualSetupTime }}</td> -->
+     <td>{{ item.actualSetupTime }}</td>
+
+<!-- 🟩 Setup Start Date/Time -->
+<!-- <td>
+  <ng-container *ngIf="item.isEditing">
+    <input
+      type="date"
+      [(ngModel)]="item.setupStartDate"
+      (change)="validateSetupDateTime(item)"
+      class="date-input"
+    />
+    <span *ngIf="!item.isEditing">{{  item.setupStartDate  }}</span>
+    
+
+    <input
+      type="time"
+      [(ngModel)]="item.setupStartTime"
+      (change)="validateSetupDateTime(item)"
+      class="time-input"
+    />
+    
+    <span *ngIf="!item.isEditing">{{  item.setupStartTime  }}</span>
+    
+  </ng-container>
+</td> -->
+
+<!-- 🟩 Setup End Date/Time -->
+<!-- <td>
+  <ng-container *ngIf="item.isEditing">
+    <input
+      type="date"
+      [(ngModel)]="item.setupEndDate"
+      (change)="validateSetupDateTime(item)"
+      class="date-input"
+    />
+    
+    <span *ngIf="!item.isEditing">{{  item.setupEndDate  }}</span>
+    
+
+    <input
+      type="time"
+      [(ngModel)]="item.setupEndTime"
+      (change)="validateSetupDateTime(item)"
+      class="time-input"
+    />
+    <span *ngIf="!item.isEditing">{{  item.setupEndTime  }}</span>
+  </ng-container>
+
+  <div class="error" *ngIf="item.setupError">
+    {{ item.setupError }}
+  </div>
+</td> -->
+
+
+<!-- 🟩 Setup Start Date/Time -->
+<td>
+  <ng-container *ngIf="item.isEditing; else displaySetupStart">
+    <input
+      type="date"
+      [(ngModel)]="item.setupStartDate"
+      (change)="validateSetupDateTime(item)"
+      class="date-input"
+    />
+    <input
+      type="time"
+      [(ngModel)]="item.setupStartTime"
+      (change)="validateSetupDateTime(item)"
+      class="time-input"
+    />
+  </ng-container>
+
+  <ng-template #displaySetupStart>
+    <span>{{ item.setupStartDate}}</span>
+    <span>{{ item.setupStartTime}}</span>
+  </ng-template>
+</td>
+
+<!-- 🟩 Setup End Date/Time -->
+<td>
+  <ng-container *ngIf="item.isEditing; else displaySetupEnd">
+    <input
+      type="date"
+      [(ngModel)]="item.setupEndDate"
+      (change)="validateSetupDateTime(item)"
+      class="date-input"
+    />
+    <input
+      type="time"
+      [(ngModel)]="item.setupEndTime"
+      (change)="validateSetupDateTime(item)"
+      class="time-input"
+    />
+  </ng-container>
+
+  <ng-template #displaySetupEnd>
+    <span>{{ item.setupEndDate}}</span>
+    <span>{{ item.setupEndTime}}</span>
+  </ng-template>
+
+  <!-- <div class="error" *ngIf="item.setupError">
+    {{ item.setupError }}
+  </div> -->
+</td>
+
+    <td>{{ item.standardMachiningTime }}</td>
+    <!-- <td>{{ item.actualMachiningTime }}</td> -->
+     <td>{{ item.actualMachiningTime }}</td>
+  <!-- 🟦 Machine Start Date/Time
+<td>
+  <ng-container *ngIf="item.isEditing">
+    <input
+      type="date"
+      [(ngModel)]="item.machineStartDate"
+      (change)="validateMachiningDateTime(item)"
+      class="date-input"
+    />
+    <input
+      type="time"
+      [(ngModel)]="item.machineStartTime"
+      (change)="validateMachiningDateTime(item)"
+      class="time-input"
+    />
+  </ng-container>
+</td>
+
+<td>
+  <ng-container *ngIf="item.isEditing">
+    <input
+      type="date"
+      [(ngModel)]="item.machineEndDate"
+      (change)="validateMachiningDateTime(item)"
+      class="date-input"
+    />
+    <input
+      type="time"
+      [(ngModel)]="item.machineEndTime"
+      (change)="validateMachiningDateTime(item)"
+      class="time-input"
+    />
+  </ng-container>
+
+  <div class="error" *ngIf="item.machiningError">
+    {{ item.machiningError }}
+  </div>
+</td> -->
+
+<!-- 🟦 Machine Start Date/Time -->
+<td>
+  <ng-container *ngIf="item.isEditing; else displayMachineStart">
+    <input
+      type="date"
+      [(ngModel)]="item.machiningStartDate"
+      (ngModelChange)="validateMachiningDateTime(item)"
+      class="date-input"
+    />
+    <input
+      type="time"
+      [(ngModel)]="item.machiningStartTime"
+      (ngModelChange)="validateMachiningDateTime(item)"
+      class="time-input"
+    />
+  </ng-container>
+
+  <ng-template #displayMachineStart>
+    <span>{{ item.machiningStartDate }}</span>
+    <span>{{ item.machiningStartTime}}</span>
+  </ng-template>
+</td>
+
+<!-- 🟦 Machine End Date/Time -->
+<td>
+  <ng-container *ngIf="item.isEditing; else displayMachineEnd">
+    <input
+      type="date"
+      [(ngModel)]="item.machiningEndDate"
+      (ngModelChange)="validateMachiningDateTime(item)"
+      class="date-input"
+    />
+    <input
+      type="time"
+      [(ngModel)]="item.machiningEndTime"
+     (ngModelChange)="validateMachiningDateTime(item)"
+      class="time-input"
+    />
+  </ng-container>
+
+  <ng-template #displayMachineEnd>
+    <span>{{ item.machiningEndDate  }}</span>
+    <span>{{ item.machiningEndTime }}</span>
+  </ng-template>
+
+
+</td>
+
+    <td>{{ item.actualOperationTime }}</td>
+    <td>{{ item.totalSetupIdleMinutes }}</td>
+    <td>{{ item.totalMachiningIdleMinutes }}</td>
+    <td>{{ item.idleOperationTime }}</td>
+     <td>
+                  <button *ngIf="!showUploadedRecords" class="ideal-code-btn" color="primary" (click)="openEditDialog(item)">
+                    <!-- (item) -->
+                    Enter Delay Codes
+                  </button>
+     </td>
+  </tr>
+</tbody>
+          </table>
+        </div>
+        <div class="pagination-controls" *ngIf="totalPages > 0">
+          <label>
+            Rows per page:
+            <select [(ngModel)]="pageSize" (change)="onPageChange(1)">
+              <option *ngFor="let size of [5, 10, 20, 50, 75, 100]" [value]="size">
+                {{ size }}
+              </option>
+            </select>
+          </label>
+
+          <div class="pagination">
+            <button (click)="onPageChange(currentPage - 1)" [disabled]="currentPage === 1">
+              Prev
+            </button>
+
+            <ng-container *ngFor="let p of [].constructor(totalPages); let i = index">
+              <button [class.active]="currentPage === i + 1" (click)="onPageChange(i + 1)">
+                {{ i + 1 }}
+              </button>
+            </ng-container>
+
+            <button (click)="onPageChange(currentPage + 1)" [disabled]="currentPage === totalPages">
+              Next
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

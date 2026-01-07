@@ -1,0 +1,171 @@
+<div class="edit-container">
+
+  <div class="header-section">
+    <h3>Select Operation</h3>
+
+    <mat-form-field appearance="fill" class="select-field">
+      <mat-label>Operation Type</mat-label>
+      <!-- <mat-select [(value)]="selectedSection">
+        <mat-option value="setup" [disabled]="!setupEditable">Setup</mat-option>
+        <mat-option value="machining" [disabled]="!machiningEditable">Machining</mat-option>
+      </mat-select> -->
+      <mat-select [(value)]="selectedSection" (selectionChange)="onSectionChange($event.value)">
+  <mat-option value="setup" [disabled]="!setupEditable">Setup</mat-option>
+  <mat-option value="machining" [disabled]="!machiningEditable">Machining</mat-option>
+</mat-select>
+
+    </mat-form-field>
+  </div>
+
+  <div class="two-column-card">
+    
+    <!-- Idle Section -->
+    <div class="card-col" [class.read-only]="!isEditable()">
+      <h4 class="card-title">Idle</h4>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Idle Reason</mat-label>
+        <mat-select [(value)]="idleSelection.idleReason" [disabled]="!isEditable()">
+          <mat-option *ngFor="let r of idleReasons" [value]="r">
+            {{ r.fullIdleDescription }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <div class="time-select-row idle-time">
+        <mat-label>Idle Time (HH:MM)</mat-label>
+        <div class="time-inputs">
+          <mat-select [(value)]="idleHours" [disabled]="!isEditable()">
+            <mat-option *ngFor="let h of hours" [value]="h">{{ h }}</mat-option>
+          </mat-select>
+          <span>:</span>
+          <mat-select [(value)]="idleMinutes" [disabled]="!isEditable()">
+            <mat-option *ngFor="let m of minutes" [value]="m">{{ m }}</mat-option>
+          </mat-select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Exception Section -->
+    <div class="card-col" [class.read-only]="!isEditable()">
+      <h4 class="card-title">Exception</h4>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Exception Reason</mat-label>
+        <mat-select [(value)]="exceptionSelection.exceptionReason" [disabled]="!isEditable()">
+          <mat-option *ngFor="let ex of exceptionReason" [value]="ex">
+            {{ ex.fullReasonDescription }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <!-- Standard Comment -->
+      <div class="std-comment-field">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Standard Comment</mat-label>
+          <mat-select
+            [(value)]="exceptionSelection.stdReason"
+            (selectionChange)="onStdCommentChange($event.value)"
+            [disabled]="selectedSection==='setup' || !isEditable()">
+            <mat-option *ngFor="let s of stdException" [value]="s">
+              {{ s.comments_Std || 'No Comment' }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <!-- Remark -->
+      <div class="remark-field">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Remark</mat-label>
+          <input
+            matInput
+            [(ngModel)]="exceptionSelection.remark"
+            [disabled]="selectedSection==='setup' || !isEditable()"
+          />
+        </mat-form-field>
+      </div>
+
+      <div class="time-select-row">
+        <mat-label>Exception Time (HH:MM)</mat-label>
+        <div class="time-inputs">
+          <mat-select [(value)]="exceptionHours" [disabled]="!isEditable()">
+            <mat-option *ngFor="let h of hours" [value]="h">{{ h }}</mat-option>
+          </mat-select>
+          <span>:</span>
+          <mat-select [(value)]="exceptionMinutes" [disabled]="!isEditable()">
+            <mat-option *ngFor="let m of minutes" [value]="m">{{ m }}</mat-option>
+          </mat-select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="add-row">
+    <button
+      mat-flat-button
+      color="primary"
+      (click)="addRecord()"
+      [disabled]="!canAddRecord()">
+      Add
+    </button>
+  </div>
+
+  <!-- Scrollable List -->
+  <div class="records-wrapper">
+    <div class="records-list">
+
+      <h4>Setup Idle Records</h4>
+      <div *ngFor="let g of setupIdleRecords.controls; let i=index" class="record-row">
+        <div class="record-text">
+          <span>{{ g.value.mstIdleDesc }}</span>
+          <span class="record-time">{{ g.value.setupIdleTime }}</span>
+        </div>
+        <button mat-icon-button color="warn" (click)="removeSetupRecord(i)">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </div>
+
+      <h4>Setup Exception Records</h4>
+      <div *ngFor="let g of setupExceptions.controls; let i=index" class="record-row">
+        <div class="record-text">
+          <span class="record-reason">{{ g.value.exceptionsReasonDesc }}</span>
+          <span class="record-comment">{{ g.value.comments_Std }}</span>
+          <span class="record-time">{{ g.value.exceptionsTime }}</span>
+        </div>
+        <button mat-icon-button color="warn" (click)="removeSetupException(i)">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </div>
+
+      <h4>Machining Idle Records</h4>
+      <div *ngFor="let g of machiningIdleRecords.controls; let i=index" class="record-row">
+        <div class="record-text">
+          <span>{{ g.value.mstIdleDesc }}</span>
+          <span class="record-time">{{ g.value.machiningIdleTime }}</span>
+        </div>
+        <button mat-icon-button color="warn" (click)="removeMachiningRecord(i)">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </div>
+
+      <h4>Machining Exception Records</h4>
+      <div *ngFor="let g of machiningExceptions.controls; let i=index" class="record-row">
+        <div class="record-text">
+          <span class="record-reason">{{ g.value.exceptionsReasonDesc }}</span>
+          <span class="record-comment">{{ g.value.comments_Std }}</span>
+          <span class="record-time">{{ g.value.exceptionsTime }}</span>
+        </div>
+        <button mat-icon-button color="warn" (click)="removeMachiningException(i)">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="update-section">
+    <button mat-raised-button color="warn" class="mr-2" (click)="onCancel()">Cancel</button>
+    <button mat-raised-button color="primary" (click)="onSave()" [disabled]="!hasAnyRecords()">Update</button>
+  </div>
+</div>

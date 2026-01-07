@@ -1,0 +1,86 @@
+<div class="login-container">
+  <main class="main-content">
+    <div class="helper">
+      <div class="card">
+        <div class="login-content">
+          <div class="quick-access card">
+            <div class="icon-wrapper">
+              <span class="material-icons">qr_code_scanner</span>
+            </div>
+            <h2>Quick Access</h2>
+            <button class="scan-button">Scan Operator Badge</button>
+          </div>
+
+          <div class="login-form card">
+            <form>
+              <label for="operatorId">Operator ID</label>
+              <input id="operatorId" type="text" placeholder="Enter your ID" [(ngModel)]="opid" name="operatorId" required autocomplete="off"  (keypress)="validateOperatorId($event)" />
+              <p class="error" *ngIf="operatorIdError">{{ operatorIdError }}</p>
+
+              <label for="password">Password</label>
+              <input id="password" type="password" placeholder="Enter your password" [(ngModel)]="password"
+                name="password" required (input)="validatePassword()" />
+                 <!-- <p class="error" *ngIf="passwordError">{{ passwordError }}</p> -->
+
+              <label>Idle Reason:</label>
+              <select [(ngModel)]="selectedIdleReason" name="idleReason">
+                <option value="" disabled selected>Select Idle Reason</option>
+                <option *ngFor="let i of idleReasons" [value]="i.idleCode">
+                  {{ i.fullIdleDescription }}
+                </option>
+              </select>
+
+
+
+
+
+              <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+              <button class="login-button" (click)="onLogin()" type="submit">
+                Add Operator
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <div class="table-card card">
+          <h2>Operator Sessions</h2>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+
+                <tr>
+                  <th>Sr.No</th>
+                  <th>Operator Id</th>
+                  <th>Idle Reason</th>
+                  <th>Start Time</th>
+                  <th>Timer</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let operator of operators; let i = index">
+                  <td>{{ i + 1 }}</td>
+                  <td>{{ operator.id }}</td>
+                  <td>{{ operator.idleDesc }}</td>
+                  <td>{{ operator.startTime }}</td>
+                  <td>{{ formatTime(getElapsedTime(i)) }}</td>
+                  <td class="action-buttons">
+                    <button (click)="togglePause(i)">
+                      {{ operator.isPaused ? "Resume" : "Pause" }}
+                    </button>
+                    <button (click)="release(i)">Release</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="back-button-wrapper">
+      <button class="back-button back-button-filled" (click)="goToDashboard()">
+        ← Back to Dashboard
+      </button>
+    </div>
+  </main>
+</div>

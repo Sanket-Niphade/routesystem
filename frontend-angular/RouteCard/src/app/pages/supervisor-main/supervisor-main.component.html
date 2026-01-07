@@ -1,0 +1,343 @@
+<div class="login-container">
+  <div class="dashboard-container flex">
+    <div class="header-row">
+      <h1 class="section-title">Upload To SAP</h1>
+      <div class="logo-container">
+        <img class="desktop-logo" src="/RoutCardUAT/Web/assets/logo/logo.png" alt="Logo" />
+      </div>
+    </div>
+    <form class="supervisor-form">
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="operatorId">Operator ID</label>
+          <input type="text" id="operatorId" [(ngModel)]="operatorId" name="operatorId"
+            placeholder="Enter Operator ID" />
+        </div>
+
+        <div class="form-group">
+          <label for="confirmationDate">Confirmation Date</label>
+          <input type="date" id="confirmationDate" [(ngModel)]="confirmationDate" name="confirmationDate" />
+        </div>
+
+        <div class="form-group">
+          <label for="productionOrderNo">Production Order No.</label>
+          <input type="text" id="productionOrderNo" [(ngModel)]="productionOrder" name="productionOrder"
+            placeholder="Enter Production Order No." />
+        </div>
+
+        <div class="form-group">
+          <label>Plant</label>
+          <div class="label-field">1001 (Kirloskarvadi)</div>
+        </div>
+
+        <div class="form-group">
+          <label for="department">Department</label>
+
+          <select [(ngModel)]="selectedDepartment" (change)="onDepartmentChange()"
+            [ngModelOptions]="{ standalone: true }">
+            <option value="" disabled selected>Select department</option>
+            <option *ngFor="let dept of departments" [value]="dept">
+              {{ dept }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="workCenterNo">Work Center No.</label>
+
+          <div class="custom-select-wrapper">
+            <input type="text" id="workCenter" [formControl]="workCenterControl" [matAutocomplete]="auto"
+              placeholder="Select work center" matInput autocomplete="off" />
+            <mat-autocomplete #auto="matAutocomplete">
+              <mat-option *ngFor="let wc of filteredWorkCenters | async" [value]="wc.fullWorkCenter">
+                {{ wc.fullWorkCenter }}
+              </mat-option>
+            </mat-autocomplete>
+          </div>
+        </div>
+
+
+       <div class="form-group full-width row-align">
+  <button
+    mat-raised-button
+    (click)="getDetails()"
+    [disabled]="isGettingDetails"
+    class="get-details-btn"
+  >
+    <div class="btn-content">
+      <mat-spinner
+        *ngIf="isGettingDetails"
+        diameter="18"
+        strokeWidth="3"
+        class="white-spinner"
+      ></mat-spinner>
+      <span>{{ isGettingDetails ? "Loading..." : "Get Details" }}</span>
+    </div>
+  </button>
+
+  <label class="checkbox-label">
+    <input
+      type="checkbox"
+      [checked]="showUploadedRecords"
+      (change)="onCheckboxChange('uploaded', $event)"
+    />
+    Show Uploaded Data To SAP
+  </label>
+
+  <label class="checkbox-label">
+    <input
+      type="checkbox"
+      [checked]="showManualRecords"
+      (change)="onCheckboxChange('manual', $event)"
+    />
+    Show Manual Data
+  </label>
+</div>
+
+
+      </div>
+    </form>
+
+    <div class="table-card" *ngIf="operatorSummaries?.length">
+          <!-- <h2>Operator Summary</h2>
+   <button mat-icon-button color="primary" (click)="openOperatorLogsDialog()">
+        <mat-icon>notifications</mat-icon>
+      </button> -->
+
+      <div class="header-row-one">
+    <h2>Operator Summary</h2>
+
+    <button mat-icon-button color="primary" (click)="openOperatorLogsDialog()">
+      <mat-icon>notifications</mat-icon>
+
+      <!-- 🔴 Red Dot (badge) -->
+      <span *ngIf="hasOperatorLogs()" class="notification-dot"></span>
+    </button>
+  </div>
+      <td>
+
+</td>
+
+      <div class="table-scroll-wrapper">
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>
+                  <input *ngIf="!showUploadedRecords" type="checkbox" [(ngModel)]="selectAll"
+                    (change)="toggleSelectAll()" />
+                </th>
+                <th>Operator Id</th>
+                <th>Production No</th>
+                <th>Work Center</th>
+                <th>Material</th>
+                <th>Material Desc.</th>
+                <th>Operation No.</th>
+                <th>Operation Desc.</th>
+                <th>Total Qty.</th>
+                <th>Pending Qty.</th>
+                <th>Completed Qty.</th>
+                <th>Standard Setup Time</th>
+                <th>Actual Setup Time (min)</th>
+                <th>Setup Start Date</th>
+                <th>Setup Start Time</th>
+                <th>Setup End Date</th>
+                <th>Setup End Time</th>
+                <th>Setup-Operator Start Time</th>
+                <th>Setup-Operator End Time</th>
+                <th>Standard Machining Time</th>
+                <th>Actual Machining Time (min)</th>
+                <th>Machining Start Date</th>
+                <th>Machining Start Time</th>
+                <th>Machining End Date</th>
+                <th>Machining End Time</th>
+                <th>Machining-Operator Start Time</th>
+                <th>Machining-Operator End Time</th>
+                <th>Actual Operator Time (min)</th>
+                <th>Idle Setup Time (min)</th>
+                <th>Idle Machining Time (min)</th>
+                <th>Idle Operation Time (min)</th>
+                <th *ngIf="!showUploadedRecords">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="
+                  let item of operatorSummaries
+                    | slice
+                      : (currentPage - 1) * pageSize
+                      : currentPage * pageSize
+                " [class.selected-row]="item.selected">
+
+
+                <td>
+                  <input *ngIf="!showUploadedRecords" type="checkbox" [(ngModel)]="item.selected" />
+                </td>
+
+                <td>{{ item.operatorId }}</td>
+                <td>{{ item.productionOrderNo }}</td>
+                <td>{{ item.workCenterNo }}</td>
+                <td>{{ item.material }}</td>
+                <td>{{ item.materialText }}</td>
+                <td>{{ item.operationNo }}</td>
+                <td>{{ item.operationDescription }}</td>
+                <td>{{ item.totalQty }}</td>
+                <td>{{ item.pending_qty }}</td>
+                <td>{{ item.completedQty }}</td>
+                <td>{{ item.standardSetupTime }}</td>
+                <td>{{ item.actualSetupTime }}</td>
+                <td>{{ item.setupStartDate | ddmmyyyy }}</td>
+                <td>{{ item.setupStartTime }}</td>
+                <td>{{ item.setupEndDate | ddmmyyyy }}</td>
+                <td>{{ item.setupEndTime }}</td>
+                <td>
+                  {{ item.setupOperatorStartTime | timeAndDate : "t" }} &nbsp;
+                  {{ item.setupOperatorStartTime | timeAndDate : "d" }}
+                </td>
+                <td>
+                  {{ item.setupOperatorEndTime | timeAndDate : "t" }} &nbsp;
+                  {{ item.setupOperatorEndTime | timeAndDate : "d" }}
+                </td>
+                <td>{{ item.standardMachiningTime }}</td>
+                <td>{{ item.actualMachiningTime }}</td>
+                <td>{{ item.machiningStartDate | ddmmyyyy }}</td>
+                <td>{{ item.machiningStartTime }}</td>
+                <td>{{ item.machiningEndDate | ddmmyyyy }}</td>
+                <td>{{ item.machiningEndTime }}</td>
+                <td>
+                  {{ item.machiningOperatorStartTime | timeAndDate : "t" }}
+                  &nbsp;
+                  {{ item.machiningOperatorStartTime | timeAndDate : "d" }}
+                </td>
+                <td>
+                  {{ item.machiningOperatorEndTime | timeAndDate : "t" }} &nbsp;
+                  {{ item.machiningOperatorEndTime | timeAndDate : "d" }}
+                </td>
+                <td>{{ item.actualOperationTime }}</td>
+                <td>{{ item.totalSetupIdleMinutes }}</td>
+                <td>{{ item.totalMachiningIdleMinutes }}</td>
+                <td>{{ item.idleOperationTime }}</td>
+                <td>
+                  <button *ngIf="!showUploadedRecords"  class="action-btn" color="primary" (click)="openEditDialog(item)">
+                    Update
+                  </button>
+
+
+                </td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colspan="27"></td>
+                <td>
+                  <strong>Total Time : {{ getTotalActualOperatorTime() }}</strong>
+                </td>
+                <td colspan="3"></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+        <div class="pagination-controls" *ngIf="totalPages > 0">
+          <label>
+            Rows per page:
+            <select [(ngModel)]="pageSize" (change)="onPageChange(1)">
+              <option *ngFor="let size of [5, 10, 20, 50, 75, 100]" [value]="size">
+                {{ size }}
+              </option>
+            </select>
+          </label>
+
+          <div class="pagination">
+            <button (click)="onPageChange(currentPage - 1)" [disabled]="currentPage === 1">
+              Prev
+            </button>
+
+            <ng-container *ngFor="let p of [].constructor(totalPages); let i = index">
+              <button [class.active]="currentPage === i + 1" (click)="onPageChange(i + 1)">
+                {{ i + 1 }}
+              </button>
+            </ng-container>
+
+            <button (click)="onPageChange(currentPage + 1)" [disabled]="currentPage === totalPages">
+              Next
+            </button>
+          </div>
+        </div>
+
+
+      </div>
+    </div>
+
+    <mat-accordion *ngIf="expandedElement">
+      <mat-expansion-panel [expanded]="true" (closed)="expandedElement = null">
+        <mat-expansion-panel-header>
+          <mat-panel-title>
+            Idle Details for Order {{ expandedElement.productionOrderNo }}
+          </mat-panel-title>
+          <mat-panel-description *ngIf="isLoadingIdleDetails">
+            <mat-spinner diameter="20"></mat-spinner>
+          </mat-panel-description>
+        </mat-expansion-panel-header>
+
+        <div *ngIf="!isLoadingIdleDetails">
+          <h4>Setup Idle Records</h4>
+          <table class="idle-table">
+            <thead>
+              <tr>
+                <th>Setup ID</th>
+                <th>Operator ID</th>
+                <th>Order</th>
+                <th>Idle Code</th>
+                <th>Setup Idle Time</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let rec of idleLossDetails.setupIdleRecords">
+                <td>{{ rec.setUpID }}</td>
+                <td>{{ rec.operatorId }}</td>
+                <td>{{ rec.order }}</td>
+                <td>{{ rec.mstIdleCode }}</td>
+                <td>{{ rec.setupIdleTime }}</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h4>Machining Idle Records</h4>
+          <table class="idle-table">
+            <thead>
+              <tr>
+                <th>Machining ID</th>
+                <th>Operator ID</th>
+                <th>Order</th>
+                <th>Idle Code</th>
+                <th>Machining Idle Time</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let rec of idleLossDetails.machiningIdleRecords">
+                <td>{{ rec.machiningID }}</td>
+                <td>{{ rec.operatorId }}</td>
+                <td>{{ rec.order }}</td>
+                <td>{{ rec.mstIdleCode }}</td>
+                <td>{{ rec.machiningIdleTime }}</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="action-button-row">
+            <button mat-raised-button color="primary">Approve</button>
+            <button mat-raised-button color="warn">Reject</button>
+          </div>
+        </div>
+      </mat-expansion-panel>
+    </mat-accordion>
+
+    <div class="upload-container" *ngIf="operatorSummaries.length > 0">
+      <button *ngIf="!showUploadedRecords" class="upload-button" [disabled]="isBatchUploading"
+        (click)="uploadAllToSAP()">
+        <mat-spinner *ngIf="isBatchUploading" diameter="24"></mat-spinner>
+        <span *ngIf="!isBatchUploading">Upload To SAP</span>
+      </button>
+    </div>
+  </div>
+</div>

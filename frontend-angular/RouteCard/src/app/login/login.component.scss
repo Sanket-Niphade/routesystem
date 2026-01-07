@@ -1,0 +1,349 @@
+$primary-color: #3a64ff;
+$font-stack: 'Roboto', sans-serif;
+
+.logo-container {
+  position: absolute;
+  top: 1rem;
+  right: 1.5rem;
+  width: 150px;
+  height: 150px;
+  background-image: url('/RoutCardUAT/Web/assets/logo/logo.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  z-index: 999;
+}
+
+.login-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: linear-gradient(to right, #00c6ff, #0072ff);
+  font-family: $font-stack;
+  padding: 2rem;
+
+  .custom-user-icon,
+  .custom-qr-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 1rem auto;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    border-radius: 50%;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+  }
+
+  .custom-user-icon {
+    background-image: url('/RoutCardUAT/Web/assets/icons/UserCircle.svg');
+  }
+
+  .custom-qr-icon {
+    background-image: url('/RoutCardUAT/Web/assets/icons/QrCode.svg');
+  }
+
+  .login-header {
+    text-align: center;
+    color: #000;
+    margin-bottom: 2rem;
+
+    h1 {
+      font-size: 3.75rem; // 60px
+      margin: 0;
+    }
+
+    p {
+      font-size: 2.5rem; // 40px
+      font-weight: 500;
+      margin: 0.5rem 0 0;
+    }
+  }
+
+  .login-content {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    justify-content: center;
+    width: 100%;
+
+    .card {
+      background: #fff;
+      padding: 2.5rem;
+      border-radius: 1rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      font-size: 1.125rem;
+      font-weight: 500;
+      width: 38%;
+      max-width: 450px;
+
+      h2 {
+        margin: 1.25rem 0;
+        font-size: 1.5rem;
+        text-align: center;
+      }
+
+      input {
+        width: 100%;
+        padding: 0.625rem;
+        margin-top: 0.25rem;
+        margin-bottom: 1rem;
+        border-radius: 0.375rem;
+        border: 1px solid #ccc;
+        font-size: 1rem;
+      }
+
+      .scan-button,
+      .login-button {
+        width: 100%;
+        background-color: $primary-color;
+        color: white;
+        border: none;
+        padding: 0.75rem;
+        border-radius: 0.5rem;
+        font-size: 1.125rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.625rem;
+        font-weight: bold;
+      }
+
+      .forgot-password {
+        display: block;
+        margin-top: 1rem;
+        color: $primary-color;
+        text-decoration: none;
+        font-size: 1.125rem;
+        text-align: center;
+      }
+
+      .error {
+        color: red;
+        font-size: 1rem;
+        text-align: center;
+      }
+    }
+  }
+}
+
+@media (max-width: 1200px) {
+  .login-container .login-content {
+    .card {
+      width: 48%;
+      padding: 2rem;
+    }
+
+    .custom-user-icon,
+    .custom-qr-icon {
+      width: 60px;
+      height: 60px;
+    }
+
+    .login-header h1 {
+      font-size: 2.75rem;
+    }
+
+    .login-header p {
+      font-size: 2rem;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .logo-container {
+    width: 100px;
+    height: 100px;
+    top: 0.5rem;
+    right: 1rem;
+  }
+
+  .login-container .login-content {
+    flex-direction: column;
+    align-items: center;
+
+    .card {
+      width: 90%;
+      padding: 1.5rem;
+    }
+  }
+
+  .login-header h1 {
+    font-size: 2.5rem;
+  }
+
+  .login-header p {
+    font-size: 1.75rem;
+  }
+
+  .custom-user-icon,
+  .custom-qr-icon {
+    width: 50px;
+    height: 50px;
+  }
+
+  input,
+  .login-button,
+  .scan-button {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-header h1 {
+    font-size: 2rem;
+  }
+
+  .login-header p {
+    font-size: 1.5rem;
+  }
+
+  .card input {
+    width: 100%;
+  }
+
+  .login-button,
+  .scan-button {
+    padding: 0.75rem;
+    font-size: 1rem;
+  }
+
+  .forgot-password {
+    font-size: 1rem;
+  }
+}
+
+
+.fullscreen-loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(255, 255, 255, 0.7);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+
+  .loading-text {
+    margin-top: 16px;
+    font-size: 18px;
+    color: #333;
+  }
+}
+/* ---------- Replace existing manual-entry rules with this ---------- */
+.manual-entry-row {
+  width: 100%;
+  display: flex;
+  align-items: center;        /* vertical centering */
+  justify-content: flex-start;/* keep them at left of form area */
+  margin: 10px 0 18px 0;      /* spacing above/below */
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* label wraps checkbox + text so click area is bigger and alignment is perfect */
+.manual-entry-label {
+  display: inline-flex;       /* inline so it doesn't force a full new block */
+  align-items: center;        /* vertical center */
+  gap: 10px;                  /* space between checkbox and text */
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;        /* prevent label text from wrapping */
+  font-size: 14px;
+  font-weight: 500;
+  color: #222;
+  margin: 0;                  /* remove unexpected margins */
+}
+
+/* checkbox visual */
+.manual-entry-label input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  padding: 0;
+  flex: 0 0 18px;             /* never shrink or grow; fixed box */
+  accent-color: #3a64ff;      /* matches primary button */
+  vertical-align: middle;
+  -webkit-appearance: checkbox;
+  appearance: checkbox;
+  outline: none;
+  position: relative;
+  top: 0;                     /* can tweak top if still slightly off in some browsers */
+}
+
+/* label text */
+.manual-entry-label span {
+  line-height: 1;
+  display: inline-block;
+   transform: translateY(-5px); /* lift text slightly *//* safe baseline */
+  padding-right: 6px;         /* small breathing room before other controls */
+}
+
+/* If you want the checkbox exactly under the password input center, you can add a small left offset:
+   .manual-entry-row { padding-left: 8px; } 
+   — adjust if necessary (but only one of padding-left OR margin-left below) */
+
+/* Responsive: slightly smaller sizes for smaller screens */
+@media (max-width: 768px) {
+  .manual-entry-label {
+    gap: 8px;
+    font-size: 13px;
+  }
+  .manual-entry-label input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    flex: 0 0 16px;
+  }
+}
+
+.open-edge-link {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 14px;
+}
+.open-edge-link a {
+  color: #0078d7;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.open-edge-link a:hover {
+  color: #005a9e;
+}
+
+
+.reset-password-form {
+  margin-top: 1rem;
+
+  .custom-lock-icon {
+    background-image: url('/assets/icons/lock.svg');
+    width: 40px;
+    height: 40px;
+    margin: 0 auto 10px auto;
+    background-size: contain;
+    background-repeat: no-repeat;
+  }
+
+  input {
+    margin-bottom: 10px;
+  }
+}
+
+
+
+.back-link {
+  display: block;
+  margin-top: 15px;
+  text-align: center;
+  color: #007bff;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}

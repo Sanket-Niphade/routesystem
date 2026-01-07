@@ -1,0 +1,204 @@
+<div class="breakdown-report-container">
+  <div class="card">
+    <div class="header-row">
+      <h1 class="section-title">Breakdown Report</h1>
+      <div class="logo-container">
+        <img class="desktop-logo" src="/RoutCardUAT/Web/assets/logo/logo.png" alt="Logo" />
+      </div>
+    </div>
+    <div class="controls">
+      <input type="text" placeholder="Search..." [(ngModel)]="searchTerm" (ngModelChange)="onSearchChange($event)"
+        aria-label="Search breakdown records" />
+
+      <div class="date-filter">
+        <label for="fromDate">From Date:</label>
+        <input id="fromDate" type="date" [(ngModel)]="fromDate" (change)="applyFilters()"
+          aria-label="Filter from date" />
+      </div>
+
+      <div class="date-filter">
+        <label for="toDate">To Date:</label>
+        <input id="toDate" type="date" [(ngModel)]="toDate" (change)="applyFilters()" aria-label="Filter to date" />
+      </div>
+
+      <select [(ngModel)]="filterStatus" (change)="onFilterChange($event)" aria-label="Filter breakdown status">
+        <option value="all">All Statuses</option>
+        <option value="Notification completed">Notification Completed</option>
+        <option value="Notification postponed">Notification Postponed</option>
+        <option value="Outstanding notification">
+          Outstanding Notification
+        </option>
+      </select>
+
+      <button class="download-btn" (click)="downloadAsShown()">
+        Downlod As Excel
+      </button>
+      <button class="refresh-btn" (click)="loadBreakdowns()">⟳ Refresh</button>
+    </div>
+
+    <div class="loader-overlay" *ngIf="isLoading">
+      <div class="spinner"></div>
+      <p>Please Wait Loading breakdowns...</p>
+    </div>
+
+    <div class="table-card" *ngIf="filteredBreakdowns.length > 0 || !isLoading">
+      <div class="table-wrapper">
+        <table #reportTable>
+          <thead>
+            <tr>
+              <th *ngFor="let col of tableColumns" (click)="sortByColumn(col.key)" [class.sortable]="true"
+                [class.sorted]="sortColumn === col.key">
+                {{ col.display }}
+                <span *ngIf="sortColumn === col.key">
+                  {{ sortDirection === "asc" ? "▲" : "▼" }}
+                </span>
+              </th>
+              <th class="sticky-action">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let record of paginatedBreakdowns">
+              <td *ngFor="let col of tableColumns">
+                <ng-container [ngSwitch]="col.key">
+                  <span *ngSwitchCase="'breakdownStartTime'">
+                    {{
+                    record[col.key] | timeAndDate : "t"
+                    }}&nbsp;&nbsp;&nbsp;&nbsp;{{
+                    record[col.key] | timeAndDate : "d"
+                    }}
+                  </span>
+                  <span *ngSwitchCase="'breakdownEndTime'">
+                    {{
+                    record[col.key] | timeAndDate : "t"
+                    }}&nbsp;&nbsp;&nbsp;&nbsp;{{
+                    record[col.key] | timeAndDate : "d"
+                    }}
+                  </span>
+                  <span *ngSwitchCase="'totalBreakdownTime'">
+                    {{ record[col.key] | timeAndDate : "t" }}
+                  </span>
+                  <span *ngSwitchDefault>
+                    {{ record[col.key] || "-" }}
+                  </span>
+                </ng-container>
+              </td>
+              <td class="action-buttons sticky-action">
+                <ng-container *ngIf="
+                    record.breakdownNotificationStatus !==
+                      'Notification completed';
+                    else closed
+                  ">
+                  <button (click)="closeNotification(record.breakNotificationNo)">
+                    Close Notif
+                  </button>
+                </ng-container>
+                <ng-template #closed>
+                  <span>Closed</span>
+                </ng-template>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- <div class="pagination-controls" *ngIf="filteredBreakdowns.length > 0" aria-label="Pagination controls" style="
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 1rem;
+          padding: 10px 0;
+          flex-wrap: wrap;
+        ">
+
+        <div class="page-summary" style="font-size: 0.9rem">
+          <span>
+            Page {{ currentPage }} of {{ totalPages }}
+            &nbsp;|&nbsp; Showing
+            {{
+            filteredBreakdowns.length ? (currentPage - 1) * pageSize + 1 : 0
+            }}
+            –
+            {{
+            currentPage * pageSize > filteredBreakdowns.length
+            ? filteredBreakdowns.length
+            : currentPage * pageSize
+            }}
+            of {{ filteredBreakdowns.length }}
+          </span>
+        </div>
+
+        <div class="page-actions" style="display: flex; align-items: center; gap: 0.5rem">
+          <label for="rowsPerPage" style="white-space: nowrap">Rows per page:</label>
+          <select id="rowsPerPage" (change)="onPageSizeChange($event)" [value]="pageSize" aria-label="Rows per page"
+            style="padding: 4px 6px">
+            <option [value]="5">5</option>
+            <option [value]="10">10</option>
+            <option [value]="20">20</option>
+            <option [value]="50">50</option>
+          </select>
+
+          <button (click)="changePage(1)" [disabled]="currentPage === 1" aria-label="First page">
+            «
+          </button>
+          <button (click)="changePage(currentPage - 1)" [disabled]="currentPage === 1" aria-label="Previous page">
+            ‹
+          </button>
+          <button (click)="changePage(currentPage + 1)" [disabled]="currentPage === totalPages" aria-label="Next page">
+            ›
+          </button>
+          <button (click)="changePage(totalPages)" [disabled]="currentPage === totalPages" aria-label="Last page">
+            »
+          </button>
+        </div> -->
+
+        <div
+  class="pagination-controls"
+  *ngIf="filteredBreakdowns.length > 0"
+  aria-label="Pagination controls"
+>
+  <div class="page-summary">
+    <span>
+      Page {{ currentPage }} of {{ totalPages }}
+      &nbsp;|&nbsp; Showing
+      {{
+        filteredBreakdowns.length ? (currentPage - 1) * pageSize + 1 : 0
+      }}
+      –
+      {{
+        currentPage * pageSize > filteredBreakdowns.length
+          ? filteredBreakdowns.length
+          : currentPage * pageSize
+      }}
+      of {{ filteredBreakdowns.length }}
+    </span>
+  </div>
+
+  <div class="page-actions">
+    <label for="rowsPerPage">Rows per page:</label>
+    <select
+      id="rowsPerPage"
+      (change)="onPageSizeChange($event)"
+      [value]="pageSize"
+      aria-label="Rows per page"
+    >
+      <option [value]="5">5</option>
+      <option [value]="10">10</option>
+      <option [value]="20">20</option>
+      <option [value]="50">50</option>
+    </select>
+
+    <button (click)="changePage(1)" [disabled]="currentPage === 1" aria-label="First page">«</button>
+    <button (click)="changePage(currentPage - 1)" [disabled]="currentPage === 1" aria-label="Previous page">‹</button>
+    <button (click)="changePage(currentPage + 1)" [disabled]="currentPage === totalPages" aria-label="Next page">›</button>
+    <button (click)="changePage(totalPages)" [disabled]="currentPage === totalPages" aria-label="Last page">»</button>
+  </div>
+</div>
+
+   
+    </div>
+
+    <div *ngIf="filteredBreakdowns.length === 0" class="no-data">
+      No breakdown records available.
+    </div>
+  </div>
+</div>

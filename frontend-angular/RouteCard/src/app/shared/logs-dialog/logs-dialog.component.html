@@ -1,0 +1,22 @@
+<h2 mat-dialog-title>Logs For All Operations</h2>
+
+<mat-dialog-content>
+  <div *ngIf="data.logs.length; else noLogs">
+    <div *ngFor="let log of data.logs" class="log-item" [ngClass]="log.status">
+      <p>
+        <strong>{{ log.timestamp }}</strong> — 
+        <span>Order {{ log.orderNo }}</span> —  
+        <span>Operation No {{ log.operationNo }}</span> — 
+        {{ log.message.replace('Failed to upload order ' + log.orderNo + ':', '').trim() }}
+      </p>
+    </div>
+  </div>
+
+  <ng-template #noLogs>
+    <p>No logs available for this operator.</p>
+  </ng-template>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close>Close</button>
+</mat-dialog-actions>

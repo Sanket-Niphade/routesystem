@@ -1,0 +1,61 @@
+<div class="login-container">
+  <div class="logo-container"></div>
+
+  <div class="login-header">
+    <h1>Route Card App</h1>
+    <p>Login to continue</p>
+  </div>
+
+  <div class="login-content">
+    <div class="quick-access card">
+      <div class="custom-qr-icon"></div>
+      <h2>Quick Access</h2>
+      <button class="scan-button">
+        <span class="material-icons">qr_code</span>
+        Scan Work Center Badge
+      </button>
+    </div>
+
+    <div class="login-form card">
+      <div class="custom-user-icon"></div>
+      <form (submit)="onNext()">
+        <label for="department">Select Department</label>
+        <select [(ngModel)]="selectedDepartment" (change)="onDepartmentChange()"
+          [ngModelOptions]="{ standalone: true }">
+          <option value="" disabled selected>Select department</option>
+          <option *ngFor="let dept of departments" [value]="dept">
+            {{ dept }}
+          </option>
+        </select>
+
+        <br />
+
+
+
+        <label for="workCenter">Select Work Center</label>
+        <div class="custom-select-wrapper">
+          <input type="text" id="workCenter" [formControl]="workCenterControl" [matAutocomplete]="auto"
+            placeholder="Select work center" matInput autocomplete="off" />
+          <mat-autocomplete #auto="matAutocomplete">
+            <mat-option *ngFor="let wc of filteredWorkCenters | async" [value]="wc.fullWorkCenter">
+              {{ wc.fullWorkCenter }}
+            </mat-option>
+          </mat-autocomplete>
+        </div>
+
+        <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+        <button class="login-button" type="submit">Next</button>
+
+        <a class="back-link" (click)="goBack()">← Back to Login Page</a>
+
+
+      </form>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="isLoading" class="fullscreen-loader">
+  <mat-spinner diameter="60" strokeWidth="5" color="primary"></mat-spinner>
+  <p class="loading-text">Please Wait...</p>
+</div>

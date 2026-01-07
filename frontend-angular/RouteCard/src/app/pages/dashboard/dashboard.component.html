@@ -1,0 +1,225 @@
+<div class="dashboard-container">
+  <div class="mobile-header">
+    <button class="hamburger" (click)="toggleSidebar()">☰</button>
+    <img class="logo" src="/RoutCardUAT/Web/assets/logo/logo.png" alt="Logo" />
+  </div>
+
+  <aside class="sidebar" [class.open]="sidebarOpen">
+    <div class="user-info">
+      <p class="info">
+        <strong>Shift:</strong><br />
+        <span class="green"> {{ shift }}</span>
+      </p>
+      <p class="info">
+        <strong>Operator ID:</strong><br />
+        <span class="green"> {{ operatorId }}</span>
+      </p>
+      <p class="info">
+        <strong>Operator Name:</strong><br />
+        <span class="green">{{ operatorName }}</span>
+      </p>
+      <p class="info">
+        <strong>Department:</strong><br />
+        <span class="green">{{ departmentName }}</span>
+      </p>
+    </div>
+
+    <nav class="menu">
+      <ng-container *ngIf="!manualDataEntry">
+      <a (click)="resetModes()" [class.active]="!isSetupMode && !isMachiningMode && !isHelperMode && !isEnterData">
+        <span class="icon">☰</span> Dashboard
+      </a>
+      <a (click)="startHelper()" [class.active]="isHelperMode">
+        <span class="icon">👷</span> Add Operator
+      </a>
+      </ng-container>
+      <ng-container *ngIf="manualDataEntry || !manualDataEntry">
+       <a (click)="handleEnterDataClick()" [class.active]="isEnterData">
+        <span class="icon">📈</span> Enter Manual Data
+      </a>
+       </ng-container>
+      <a (click)="openLogoutDialog()" class="logout-link">
+        <span class="icon">🚪</span> Logout
+      </a>
+    </nav>
+
+    <div class="modal-backdrop" *ngIf="showLogoutDialog">
+      <div class="modal-box">
+        <h2>Confirm Logout</h2>
+        <p>Are you sure you want to logout?</p>
+        <div class="modal-actions">
+          <button class="btn cancel" (click)="cancelLogout()">Cancel</button>
+          <button class="btn logout" (click)="confirmLogout()">Yes</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" *ngIf="showHelperConfirmDialog">
+      <div class="modal-box">
+        <h2>Active Helpers</h2>
+        <p>
+          Some helpers are still active. Do you want to release them before
+          logout?
+        </p>
+        <div class="modal-actions">
+          <button class="btn cancel" (click)="cancelHelperConfirm()">
+            Cancel
+          </button>
+          <button class="btn no" (click)="logoutWithoutReleasingHelpers()">
+            No
+          </button>
+          <button class="btn logout" (click)="releaseHelpersAndLogout()">
+            Yes
+          </button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <div class="header-row">
+      <div class="card">
+        Work Center No.<br /><strong>{{ workCenterNo }}</strong>
+      </div>
+      <div class="card-one">
+        Work Center Name<br /><strong>{{ workCenterName }}</strong>
+      </div>
+      <div class="card">
+        Production Order<br /><strong>{{ workOrderNumber }}</strong>
+      </div>
+      <div class="logo-container">
+        <img class="desktop-logo" src="/RoutCardUAT/Web/assets/logo/logo.png" alt="Logo" />
+      </div>
+    </div>
+
+    <ng-container *ngIf="
+        !isSetupMode &&
+        !isMachiningMode &&
+        !isHelperMode &&
+        !isWorkOrderDetailsMode &&
+        !isSupervisorMode && !isEnterData  
+      ">
+      <div class="operation-box">
+        <div class="operation-header">
+          <p>Work Center No.</p>
+          <p>{{ workCenterNo }}</p>
+        </div>
+
+        <div class="info-row">
+          <div class="info-block">
+            <p class="label">Quantity</p>
+            <p class="value">
+              {{ localconfirmedQty | number : "1.0-0" }}/{{
+              targetQty | number : "1.0-0"
+              }}
+            </p>
+          </div>
+          <div class="info-block">
+            <p class="label">Operation No.</p>
+            <p class="value">{{ operationNumber }}</p>
+          </div>
+        </div>
+
+        <div class="buttons">
+          <button class="btn" [disabled]="setupCompleted || !isOperationSelected()" [ngClass]="{
+              'disabled-btn':
+                machiningCompleted || breakdown || !isOperationSelected()
+            }" (click)="startSetup()">
+            Setup
+          </button>
+
+          <button class="btn" [disabled]="machiningCompleted || !isOperationSelected()" [ngClass]="{
+              'disabled-btn':
+                machiningCompleted || breakdown || !isOperationSelected()
+            }" (click)="startMachining()">
+            Machining
+          </button>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table class="operations-table">
+          <thead>
+            <tr>
+              <th>Work Center</th>
+              <th>Material</th>
+              <th>Material Name</th>
+              <th>Operation No.</th>
+              <th>Description</th>
+              <th>Total Qty</th>
+              <th>Pending Qty</th>
+              <th>Completed Qty</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of routingData" [class.disabled-row]="item.workCenter !== workCenterNo" [title]="
+                item.workCenter !== workCenterNo
+                  ? 'Only current work center can be selected'
+                  : ''
+              " (click)="
+                item.workCenter === workCenterNo && selectRoutingItem(item)
+              " [class.selected]="selectedRoutingItem === item">
+              <td>{{ item.workCenter }}</td>
+
+              <td>
+               <a href="javascript:void(0)"
+     (click)="downloadFile(item)">
+     {{ item.material }}
+  </a>
+              </td>
+              <td>{{ item.materialText }}</td>
+              <td>{{ item.operationNo }}</td>
+              <td>{{ item.operationDescription }}</td>
+              <td>{{ item.totalQty }}</td>
+              <td>{{ item.pendingQty }}</td>
+              <td>{{ item.l_CompletedQty }}</td>
+
+              <td>
+                <button *ngIf="
+                    item.workCenter !== workCenterNo && item.pendingQty !== 0
+                  " class="row-btn" (click)="changeWorkcenterFor(item); $event.stopPropagation()">
+                  Change WC
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </ng-container>
+
+    <ng-container *ngIf="isSetupMode">
+      <app-setup-main (close)="endSetup()"></app-setup-main>
+    </ng-container>
+
+    <ng-container *ngIf="isMachiningMode">
+      <app-main-machining (close)="endMachining()"></app-main-machining>
+    </ng-container>
+
+    <ng-container *ngIf="isHelperMode">
+      <app-helper-main (close)="endHelper()"></app-helper-main>
+    </ng-container>
+
+    <ng-container *ngIf="isWorkOrderDetailsMode">
+      <app-workorder-details (close)="endWorkOrderDetails()"></app-workorder-details>
+    </ng-container>
+
+
+    
+     <ng-container *ngIf="isEnterData">
+      <app-enter-data (close)="endEnterData()"></app-enter-data>
+    </ng-container>
+
+    <ng-container *ngIf="isSupervisorMode">
+      <app-supervisor-main (close)="endSupervisor()"></app-supervisor-main>
+    </ng-container>
+  </main>
+  <div *ngIf="isLoading" class="fullscreen-loader">
+    <mat-spinner diameter="60" strokeWidth="5" color="primary"></mat-spinner>
+    <p class="loading-text">Please Wait...</p>
+  </div>
+</div>
+
+<app-shifttimingwarning></app-shifttimingwarning>
+
+<!-- <app-main-machining [showStopSummary]="showStopSummary"></app-main-machining> -->

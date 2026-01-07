@@ -1,0 +1,353 @@
+$primary-color: #3a64ff;
+$font-stack: 'Roboto', sans-serif;
+
+.logo-container {
+  position: absolute;
+  top: 1rem;
+  right: 1.5rem;
+  width: 150px;
+  height: 150px;
+  background-image: url('/RoutCardUAT/Web/assets/logo/logo.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  z-index: 999;
+}
+
+.error {
+  color: red;
+  text-align: center;
+}
+
+.login-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: linear-gradient(to right, #00c6ff, #0072ff);
+  font-family: $font-stack;
+  padding: 2rem;
+
+  .login-header {
+    text-align: center;
+    color: #000;
+    margin-bottom: 2rem;
+
+    h1 {
+      font-size: 3.75rem;
+      margin: 0;
+    }
+
+    p {
+      font-size: 2.5rem;
+      font-weight: 500;
+      margin: 0.5rem 0 0;
+    }
+  }
+
+  .login-content {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2.5rem;
+    justify-content: center;
+    width: 100%;
+
+    .card {
+      background: #fff;
+      padding: 2.5rem;
+      border-radius: 1rem;
+      width: 38%;
+      max-width: 450px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      font-size: 1.125rem;
+      font-weight: 500;
+
+      .icon-wrapper {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 10px;
+
+        .material-icons {
+          font-size: 48px;
+          color: $primary-color;
+        }
+      }
+
+
+
+      h2 {
+        margin: 20px 0;
+        font-size: 1.5rem;
+        font-weight: 500;
+        text-align: center;
+      }
+
+      .or-text {
+        font-size: 1.125rem;
+        color: #666;
+        margin-bottom: 10px;
+        text-align: center;
+      }
+
+      input {
+        width: 100%;
+        padding: 10px;
+        margin: 0.25rem 0 1rem 0;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        font-size: 1rem;
+      }
+
+      select {
+        width: 100%;
+        padding: 10px;
+        margin: 0.25rem 0 1rem 0;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        font-size: 1rem;
+        background-color: #fff;
+        appearance: none;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D'10'%20height%3D'6'%20xmlns%3D'http%3A//www.w3.org/2000/svg'%3E%3Cpath%20d%3D'M0%200l5%206%205-6z'%20fill%3D'%233a64ff'%20/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 0.75rem center;
+        background-size: 10px 6px;
+        cursor: pointer;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 0.25rem;
+        font-weight: 500;
+        font-size: 1rem;
+        color: #333;
+      }
+
+      .scan-button,
+      .login-button {
+        width: 100%;
+        background-color: $primary-color;
+        color: white;
+        border: none;
+        padding: 0.75rem;
+        border-radius: 8px;
+        font-size: 1.125rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.625rem;
+        font-weight: bold;
+      }
+
+      .forgot-password {
+        display: block;
+        margin-top: 1rem;
+        color: $primary-color;
+        text-decoration: none;
+        font-size: 1.125rem;
+        text-align: center;
+      }
+
+      .custom-user-icon,
+      .custom-qr-icon {
+        width: 80px;
+        height: 80px;
+        margin: 0 auto 1rem auto;
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-position: center;
+        border-radius: 50%;
+        box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .custom-user-icon {
+        background-image: url('/RoutCardUAT/Web/assets/icons/UserCircle.svg');
+      }
+
+      .custom-qr-icon {
+        background-image: url('/RoutCardUAT/Web/assets/icons/QrCode.svg');
+      }
+
+
+    }
+  }
+}
+
+@media (max-width: 1200px) {
+  .login-container {
+    .login-header {
+      h1 {
+        font-size: 3rem;
+      }
+
+      p {
+        font-size: 2rem;
+      }
+    }
+
+    .login-content .card {
+      width: 45%;
+      padding: 2rem;
+    }
+
+    .custom-user-icon,
+    .custom-qr-icon {
+      width: 60px;
+      height: 60px;
+    }
+  }
+
+
+}
+
+.fullscreen-loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(255, 255, 255, 0.7);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+
+  .loading-text {
+    margin-top: 16px;
+    font-size: 18px;
+    color: #333;
+  }
+}
+
+@media (max-width: 768px) {
+  .logo-container {
+    width: 100px;
+    height: 100px;
+    top: 0.5rem;
+    right: 1rem;
+  }
+
+  .login-container {
+    .login-header {
+      h1 {
+        font-size: 2.25rem;
+      }
+
+      p {
+        font-size: 1.5rem;
+      }
+    }
+
+    .login-content {
+      flex-direction: column;
+      gap: 2rem;
+
+      .card {
+        width: 100%;
+        padding: 1.5rem;
+      }
+
+      .custom-user-icon,
+      .custom-qr-icon {
+        width: 50px;
+        height: 50px;
+      }
+
+      input {
+        font-size: 1rem;
+      }
+
+      .login-button,
+      .scan-button {
+        font-size: 1rem;
+        padding: 0.75rem;
+      }
+
+      .forgot-password {
+        font-size: 1rem;
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .login-container {
+    .login-header {
+      h1 {
+        font-size: 1.75rem;
+      }
+
+      p {
+        font-size: 1.25rem;
+      }
+    }
+
+    .login-content .card {
+      padding: 1rem;
+    }
+
+    input {
+      font-size: 0.95rem;
+    }
+
+    .login-button,
+    .scan-button {
+      padding: 0.6rem;
+    }
+
+    .forgot-password {
+      font-size: 0.95rem;
+    }
+  }
+}
+
+
+.custom-select-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.custom-select-wrapper input {
+  width: 100%;
+  padding: 10px;
+  padding-right: 2rem;
+  margin: 0.25rem 0 1rem 0;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  background-color: #fff;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+::ng-deep .mat-autocomplete-panel {
+  font-size: 1rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  box-shadow: none;
+}
+
+.full-width-input {
+  width: 100%;
+}
+
+
+.back-link {
+  display: block;
+  margin-top: 15px;
+  text-align: center;
+  color: #007bff;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}

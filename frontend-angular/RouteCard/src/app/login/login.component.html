@@ -1,0 +1,83 @@
+<div class="login-container">
+  <div class="logo-container"></div>
+
+  <header class="login-header">
+    <h1>Route Card App</h1>
+    <p>Login to continue</p>
+  </header>
+
+  <main class="login-content">
+    <section class="quick-access card">
+      <div class="custom-qr-icon" aria-hidden="true"></div>
+      <h2>Quick Access</h2>
+      <button class="scan-button" type="button">
+        <span class="material-icons" aria-hidden="true">qr_code</span>
+        Scan Operator Badge
+      </button>
+    </section>
+
+    <section *ngIf="isTempPasswordMode" class="reset-password-form card">
+      <form (ngSubmit)="resetTempPassword()">
+
+        <div class="custom-lock-icon" aria-hidden="true"></div>
+
+        <label for="newPassword">New Password</label>
+        <input id="newPassword" name="newPassword" type="password" placeholder="Enter new password"
+          [(ngModel)]="newPassword" required />
+
+        <label for="confirmPassword">Confirm Password</label>
+        <input id="confirmPassword" name="confirmPassword" type="password" placeholder="Confirm new password"
+          [(ngModel)]="confirmPassword" required />
+
+        <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+        <button class="login-button" type="submit">Change Password</button>
+
+         <a class="back-link" (click)="goBack()">← Back to Login Page</a>
+      </form>
+    
+
+    </section>
+
+    <section *ngIf="!isTempPasswordMode" class="login-form card">
+      <form (ngSubmit)="onLogin()">
+        <div class="custom-user-icon" aria-hidden="true"></div>
+
+        <label for="operatorId">Operator ID</label>
+        <input id="operatorId" name="operatorId" type="text" placeholder="Enter your ID" [(ngModel)]="opid"  required  autocomplete="off"
+       (keypress)="validateOperatorId($event)" />
+       <p class="error" *ngIf="operatorIdError">{{ operatorIdError }}</p>
+
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" placeholder="Enter your password" [(ngModel)]="password"
+          required  (input)="validatePassword()" />
+          <p class="error" *ngIf="passwordError">{{ passwordError }}</p>
+
+
+  <div class="manual-entry-row">
+  <label class="manual-entry-label">
+    <input
+      type="checkbox"
+      id="manualEntry"
+      name="manualEntry"
+      [(ngModel)]="isManualEntry"
+      (change)="onManualEntryChange()"
+    />
+    <span>Manual Data Entry</span>
+  </label>
+</div>
+
+
+        <button class="login-button" type="submit">Login</button>
+
+
+       
+
+      </form>
+    </section>
+  </main>
+  <div *ngIf="isLoading" class="fullscreen-loader">
+    <mat-spinner diameter="60" strokeWidth="5" color="primary"></mat-spinner>
+    <p class="loading-text">Please Wait...</p>
+  </div>
+</div>
